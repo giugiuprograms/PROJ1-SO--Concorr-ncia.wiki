@@ -48,8 +48,7 @@ int transferencia(void *arg) {
 
     sem_post(&mutex); // Saindo da região crítica
 
-    return 0;
-}
+    return 0; }
 
 int main() {
     void *stack;
