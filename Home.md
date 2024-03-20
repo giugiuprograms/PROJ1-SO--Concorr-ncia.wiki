@@ -49,12 +49,10 @@ int transferencia(void *arg) {
     sem_post(&mutex); // Saindo da região crítica
 
     return 0; }
-
 int main() {
     void *stack;
     pid_t pid;
     int i;
-
     // Inicializando o semáforo
     sem_init(&mutex, 0, 1);
 
