@@ -11,21 +11,28 @@ O problema de concorrência apresentado neste código é causado pelo acesso con
 Uma solução para esse problema é usar semáforos para garantir que apenas uma transferência seja realizada por vez. Aqui está uma modificação do código que implementa essa solução:
 
 #define _GNU_SOURCE
+
 #include <stdlib.h>
+
 #include <malloc.h>
+
 #include <sys/types.h>
+
 #include <sys/wait.h>
+
 #include <signal.h>
+
 #include <sched.h>
+
 #include <stdio.h>
+
 #include <semaphore.h>
 
 // 64kB stack
 #define FIBER_STACK (1024*64)
 
 struct c {
-    int saldo;
-};
+    int saldo; };
 
 typedef struct c conta;
 conta from, to;
@@ -93,7 +100,10 @@ int main() {
     return 0;
 }
 
-Assim, comprovando que os resultados propostos foram alcançados, executamos pela AWS a seguir
+Assim, comprovando que os resultados propostos foram alcançados, executamos o código pela AWS:
+
+![image](https://github.com/giugiuprograms/PROJ1-SO--Concorr-ncia/assets/125514650/0a582f5f-6fce-4a6e-8461-f09d194dfe54)
+
 
 
 
