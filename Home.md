@@ -113,6 +113,7 @@ Assim, comprovando que os resultados propostos foram alcançados, executamos o c
 
 ![image](https://github.com/giugiuprograms/PROJ1-SO--Concorr-ncia/assets/125514650/0a582f5f-6fce-4a6e-8461-f09d194dfe54)
 
-
-
-
+Cada contribuição de todos os membros do grupo foi essencial para a execução desse projeto. Tendo sido feita a Implementação do
+Semáforo pela Raphaela, na qual, foi inicializada, usado para proteger a região crítica onde as operações de transferência são realizadas e depois destruido para liberar recursos; a Execução das
+Transferências em Múltiplas
+Threads, foi feita pela Maria Gabriela, onde reconheceu a necessidade de executar várias transferências simultaneamente. Um loop foi adicionado no main () para criar múltiplas threads de transferência, cada uma chamando a função transferencia); e por fim, Aguardar a Conclusão das Transferências, foi feita pela Giulia, em que garantiu que todas as transferências foram concluídas antes de liberar recursos e encerrar o programa. Um loop for foi adicionado após o loop de criação de threads para esperar que todas as transferências sejam concluídas, usando a função wait (NULL).
