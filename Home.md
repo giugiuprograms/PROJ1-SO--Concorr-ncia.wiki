@@ -1,6 +1,10 @@
 Giulia Araki       RA: 10408954
+
 Maria Gabriela     RA: 10409037
+
 Raphaela Polonis   RA: 10408843
+
+
 
 
 **PROJETO 1 - CONCORRÊNCIA**
@@ -10,39 +14,42 @@ A solução implementada para a condição de corrida apresentada no problema é
 O problema de concorrência apresentado neste código é causado pelo acesso concorrente e não sincronizado às variáveis de saldo das contas from e to. Para garantir a consistência dos saldos e evitar condições de corrida, é necessário implementar mecanismos de exclusão mútua.
 Uma solução para esse problema é usar semáforos para garantir que apenas uma transferência seja realizada por vez. Aqui está uma modificação do código que implementa essa solução:
 
-#define _GNU_SOURCE
+    #define _GNU_SOURCE
 
-#include <stdlib.h>
+    #include <stdlib.h>
 
-#include <malloc.h>
+    #include <malloc.h>
 
-#include <sys/types.h>
+    #include <sys/types.h>
 
-#include <sys/wait.h>
+    #include <sys/wait.h>
 
-#include <signal.h>
+    #include <signal.h>
 
-#include <sched.h>
+    #include <sched.h>
 
-#include <stdio.h>
+    #include <stdio.h>
 
-#include <semaphore.h>
+    #include <semaphore.h>
 
-// 64kB stack
-#define FIBER_STACK (1024*64)
+    // 64kB stack
+    #define FIBER_STACK (1024*64)
 
-struct c {
+    struct c {
     int saldo; };
 
-typedef struct c conta;
-conta from, to;
-int valor;
+    typedef struct c conta;
+    conta from, to;
+    int valor;
 
-sem_t mutex;
+    sem_t mutex;
 
-// The child thread will execute this function
-int transferencia(void *arg) {
+    // The child thread will execute this function
+
+    int transferencia(void *arg) {
+
     sem_wait(&mutex); // Entrando na região crítica
+
 
     if (from.saldo >= valor) {
         from.saldo -= valor;
@@ -56,7 +63,9 @@ int transferencia(void *arg) {
     sem_post(&mutex); // Saindo da região crítica
 
     return 0; }
-int main() {
+
+    int main() {
+
     void *stack;
     pid_t pid;
     int i;
